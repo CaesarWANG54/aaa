@@ -1,0 +1,27 @@
+services:
+  zhua:
+    build: .
+    image: zhua-gothub-cn:local
+    container_name: zhua-gothub-cn
+    ports:
+      - "127.0.0.1:5177:5177"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "5177"
+      ZHUA_DATA_DIR: "/app/data"
+      ZHUA_SESSION_TTL_DAYS: "7"
+      ZHUA_SESSION_IDLE_DAYS: "3"
+      ZHUA_SESSION_TOUCH_MINUTES: "5"
+      ZHUA_SESSION_MAX_PER_USER: "20"
+      ZHUA_SESSION_MAX_TOTAL: "500"
+      ZHUA_BACKUP_KEEP: "20"
+      ZHUA_LOG_LEVEL: "info"
+      ZHUA_ACCESS_LOG: "1"
+      ZHUA_SEARCH_CODE_FILE_LIMIT: "160"
+      ZHUA_SEARCH_CODE_BYTES_LIMIT: "180000"
+      ZHUA_SEARCH_CODE_BRANCH_LIMIT: "8"
+      ZHUA_SEARCH_CODE_BODY_LIMIT: "180000"
+      ZHUA_WEBHOOK_TIMEOUT_MS: "5000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

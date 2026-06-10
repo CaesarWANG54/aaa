@@ -1,0 +1,37 @@
+{
+  "name": "gothub-cn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "中文开源代码托管平台本地原型",
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check db.js && node --check api/index.js && node --check public/app.js && node --check tools/browser-check.cjs && node --check tools/notification-browser-check.cjs && node --check tools/subscription-browser-check.cjs && node --check tools/pr-inline-comment-browser-check.cjs && node --check tools/org-invitation-browser-check.cjs && node --check tools/migrate-json-to-sqlite.cjs && node --check tools/db-maintenance.cjs && node --check tools/git-maintenance.cjs && node --check tools/log-maintenance.cjs && node --check tools/content-cleanup.cjs && node --check tools/backfill-marketplace-assets.cjs && node --check tools/check-integrity.cjs && node --check tools/check-db-layer.cjs && node --check tools/api-smoke.cjs && node --check tools/git-pre-receive.cjs && node --check tools/git-post-receive.cjs && node --check tools/rebuild-search-index.cjs",
+    "browser:check": "node tools/browser-check.cjs",
+    "browser:org-invitations": "node tools/org-invitation-browser-check.cjs",
+    "api:smoke": "node tools/api-smoke.cjs",
+    "migrate:sqlite": "node tools/migrate-json-to-sqlite.cjs",
+    "db:check": "node tools/check-db-layer.cjs",
+    "db:integrity": "node tools/check-integrity.cjs",
+    "db:backup": "node tools/db-maintenance.cjs backup",
+    "db:export": "node tools/db-maintenance.cjs export",
+    "db:restore": "node tools/db-maintenance.cjs restore",
+    "db:list-backups": "node tools/db-maintenance.cjs list",
+    "db:prune-backups": "node tools/db-maintenance.cjs prune",
+    "content:cleanup:plan": "node tools/content-cleanup.cjs plan",
+    "content:cleanup:apply": "node tools/content-cleanup.cjs apply",
+    "marketplace:backfill": "node tools/backfill-marketplace-assets.cjs",
+    "logs:status": "node tools/log-maintenance.cjs status",
+    "logs:rotate": "node tools/log-maintenance.cjs rotate",
+    "logs:prune": "node tools/log-maintenance.cjs prune",
+    "git:list": "node tools/git-maintenance.cjs list",
+    "git:repair": "node tools/git-maintenance.cjs repair",
+    "search:rebuild": "node tools/rebuild-search-index.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.60.0"
+  }
+}
